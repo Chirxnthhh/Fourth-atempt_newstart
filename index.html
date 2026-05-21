@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aegis Trade Analyst</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar glass">
+      <h1>Aegis</h1>
+      <p class="muted">AI Trade Analyst (Manual Execution Only)</p>
+      <section>
+        <h2>Asset Universe</h2>
+        <div id="assetList" class="asset-list"></div>
+      </section>
+      <section>
+        <h2>Timeframes</h2>
+        <div class="chip-row" id="timeframeList"></div>
+      </section>
+      <section>
+        <h2>Controls</h2>
+        <button id="scanBtn">Scan Markets</button>
+        <button id="alertBtn" class="ghost">Enable Alerts</button>
+      </section>
+      <section>
+        <h2>Learning Engine</h2>
+        <p class="small">Mark outcomes to help confidence calibration.</p>
+        <div id="performance" class="small muted"></div>
+      </section>
+      <div class="disclaimer small">
+        ⚠ Trading is risky. Ideas are probabilistic, not guaranteed. This tool never places trades and never connects to broker accounts.
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar glass">
+        <h2>Market Scanner & Trade Suggestions</h2>
+        <span id="status" class="pill">Idle</span>
+      </header>
+
+      <section class="grid">
+        <div class="panel glass chart-panel">
+          <h3>Visual Trade Chart</h3>
+          <div id="tvChart" class="chart-box"></div>
+          <canvas id="overlay" width="1200" height="500"></canvas>
+        </div>
+
+        <div class="panel glass suggestions-panel">
+          <h3>High-Probability Setups</h3>
+          <div id="suggestions"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://s3.tradingview.com/tv.js"></script>
+  <script src="app.js" type="module"></script>
+</body>
+</html>
